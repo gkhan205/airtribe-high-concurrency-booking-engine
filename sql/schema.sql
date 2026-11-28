@@ -45,7 +45,7 @@ CREATE TABLE seat (
   screen_id   INT NOT NULL,
   row_label   CHAR(1) NOT NULL,
   seat_number INT NOT NULL,
-  seat_type   ENUM('CLASSIC', 'PRIME', 'RECLINER') NOT NULL,
+  seat_type   ENUM('NORMAL', 'EXECUTIVE', 'PREMIUM') NOT NULL,
   FOREIGN KEY (screen_id) REFERENCES screen(screen_id),
   UNIQUE (screen_id, row_label, seat_number)
 );
