@@ -55,7 +55,7 @@ ROLLBACK;
 -- Step 3: Priya pays. The payment gateway calls our webhook.
 -- -------------------------------------------------------------
 INSERT INTO payment (booking_id, provider_payment_id, amount)
-VALUES (@priya_booking, 'pay_0002', 400.00);
+VALUES (@priya_booking, 'pay_0002', 560.00);
 
 START TRANSACTION;
 

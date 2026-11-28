@@ -16,21 +16,31 @@ INSERT INTO screen (screen_id, theatre_id, name) VALUES
 (2, 1, 'Audi 2'),
 (3, 2, 'Audi 1');
 
--- 2 rows x 5 seats in every screen. Row A = CLASSIC, row B = RECLINER.
--- Screen 1 gets seat_id 1-10, screen 2 gets 11-20, screen 3 gets 21-30.
+-- 3 rows x 5 seats in every screen, like the reference seat map:
+-- Row A = NORMAL, row B = EXECUTIVE, row C = PREMIUM.
+-- Screen 1 gets seat_id 1-15, screen 2 gets 16-30, screen 3 gets 31-45.
 INSERT INTO seat (screen_id, row_label, seat_number, seat_type) VALUES
-(1, 'A', 1, 'CLASSIC'), (1, 'A', 2, 'CLASSIC'), (1, 'A', 3, 'CLASSIC'),
-(1, 'A', 4, 'CLASSIC'), (1, 'A', 5, 'CLASSIC'),
-(1, 'B', 1, 'RECLINER'), (1, 'B', 2, 'RECLINER'), (1, 'B', 3, 'RECLINER'),
-(1, 'B', 4, 'RECLINER'), (1, 'B', 5, 'RECLINER'),
-(2, 'A', 1, 'CLASSIC'), (2, 'A', 2, 'CLASSIC'), (2, 'A', 3, 'CLASSIC'),
-(2, 'A', 4, 'CLASSIC'), (2, 'A', 5, 'CLASSIC'),
-(2, 'B', 1, 'RECLINER'), (2, 'B', 2, 'RECLINER'), (2, 'B', 3, 'RECLINER'),
-(2, 'B', 4, 'RECLINER'), (2, 'B', 5, 'RECLINER'),
-(3, 'A', 1, 'CLASSIC'), (3, 'A', 2, 'CLASSIC'), (3, 'A', 3, 'CLASSIC'),
-(3, 'A', 4, 'CLASSIC'), (3, 'A', 5, 'CLASSIC'),
-(3, 'B', 1, 'RECLINER'), (3, 'B', 2, 'RECLINER'), (3, 'B', 3, 'RECLINER'),
-(3, 'B', 4, 'RECLINER'), (3, 'B', 5, 'RECLINER');
+(1, 'A', 1, 'NORMAL'), (1, 'A', 2, 'NORMAL'), (1, 'A', 3, 'NORMAL'),
+(1, 'A', 4, 'NORMAL'), (1, 'A', 5, 'NORMAL'),
+(1, 'B', 1, 'EXECUTIVE'), (1, 'B', 2, 'EXECUTIVE'),
+(1, 'B', 3, 'EXECUTIVE'), (1, 'B', 4, 'EXECUTIVE'),
+(1, 'B', 5, 'EXECUTIVE'),
+(1, 'C', 1, 'PREMIUM'), (1, 'C', 2, 'PREMIUM'), (1, 'C', 3, 'PREMIUM'),
+(1, 'C', 4, 'PREMIUM'), (1, 'C', 5, 'PREMIUM'),
+(2, 'A', 1, 'NORMAL'), (2, 'A', 2, 'NORMAL'), (2, 'A', 3, 'NORMAL'),
+(2, 'A', 4, 'NORMAL'), (2, 'A', 5, 'NORMAL'),
+(2, 'B', 1, 'EXECUTIVE'), (2, 'B', 2, 'EXECUTIVE'),
+(2, 'B', 3, 'EXECUTIVE'), (2, 'B', 4, 'EXECUTIVE'),
+(2, 'B', 5, 'EXECUTIVE'),
+(2, 'C', 1, 'PREMIUM'), (2, 'C', 2, 'PREMIUM'), (2, 'C', 3, 'PREMIUM'),
+(2, 'C', 4, 'PREMIUM'), (2, 'C', 5, 'PREMIUM'),
+(3, 'A', 1, 'NORMAL'), (3, 'A', 2, 'NORMAL'), (3, 'A', 3, 'NORMAL'),
+(3, 'A', 4, 'NORMAL'), (3, 'A', 5, 'NORMAL'),
+(3, 'B', 1, 'EXECUTIVE'), (3, 'B', 2, 'EXECUTIVE'),
+(3, 'B', 3, 'EXECUTIVE'), (3, 'B', 4, 'EXECUTIVE'),
+(3, 'B', 5, 'EXECUTIVE'),
+(3, 'C', 1, 'PREMIUM'), (3, 'C', 2, 'PREMIUM'), (3, 'C', 3, 'PREMIUM'),
+(3, 'C', 4, 'PREMIUM'), (3, 'C', 5, 'PREMIUM');
 
 INSERT INTO movie
   (movie_id, title, duration_minutes, certificate, release_date) VALUES
@@ -51,10 +61,14 @@ VALUES
 (8, 3, 3, '2026-12-01', '12:00:00', 'Kannada', '2D');
 
 -- Create a show_seat row for every seat of every show.
--- CLASSIC = 200, RECLINER = 450
+-- NORMAL = 280, EXECUTIVE = 300, PREMIUM = 320 (as in the reference)
 INSERT INTO show_seat (show_id, seat_id, price)
 SELECT ms.show_id, s.seat_id,
-       CASE WHEN s.seat_type = 'RECLINER' THEN 450 ELSE 200 END
+       CASE s.seat_type
+         WHEN 'PREMIUM'   THEN 320
+         WHEN 'EXECUTIVE' THEN 300
+         ELSE 280
+       END
 FROM movie_show ms
 JOIN seat s ON s.screen_id = ms.screen_id;
 
@@ -72,7 +86,7 @@ WHERE show_id = 1 AND seat_id IN (6, 7);
 
 INSERT INTO payment
   (payment_id, booking_id, provider_payment_id, amount, status) VALUES
-(1, 1, 'pay_0001', 900.00, 'SUCCESS');
+(1, 1, 'pay_0001', 600.00, 'SUCCESS');
 
 INSERT INTO webhook_event (event_id, provider_payment_id, event_type) VALUES
 ('evt_0001', 'pay_0001', 'payment.success');

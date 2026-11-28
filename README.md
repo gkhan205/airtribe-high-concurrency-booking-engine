@@ -98,12 +98,13 @@ The physical seats in a screen.
 | screen_id | INT | Foreign key to screen |
 | row_label | CHAR | A, B, ... |
 | seat_number | INT | |
-| seat_type | ENUM | CLASSIC, PRIME, RECLINER |
+| seat_type | ENUM | NORMAL, EXECUTIVE, PREMIUM |
 
 | seat_id | screen_id | row_label | seat_number | seat_type |
 |---|---|---|---|---|
-| 1 | 1 | A | 1 | CLASSIC |
-| 6 | 1 | B | 1 | RECLINER |
+| 1 | 1 | A | 1 | NORMAL |
+| 6 | 1 | B | 1 | EXECUTIVE |
+| 11 | 1 | C | 1 | PREMIUM |
 
 ### movie
 | Column | Type | Notes |
@@ -179,9 +180,9 @@ There is one row for every seat in every show. This is the table that stops doub
 
 | show_id | seat_id | price | status | booking_id | hold_expires_at |
 |---|---|---|---|---|---|
-| 1 | 6 | 450.00 | BOOKED | 1 | NULL |
-| 1 | 7 | 450.00 | BOOKED | 1 | NULL |
-| 1 | 1 | 200.00 | AVAILABLE | NULL | NULL |
+| 1 | 6 | 300.00 | BOOKED | 1 | NULL |
+| 1 | 7 | 300.00 | BOOKED | 1 | NULL |
+| 1 | 1 | 280.00 | AVAILABLE | NULL | NULL |
 
 ### payment
 | Column | Type | Notes |
@@ -195,7 +196,7 @@ There is one row for every seat in every show. This is the table that stops doub
 
 | payment_id | booking_id | provider_payment_id | amount | status |
 |---|---|---|---|---|
-| 1 | 1 | pay_0001 | 900.00 | SUCCESS |
+| 1 | 1 | pay_0001 | 600.00 | SUCCESS |
 
 ### webhook_event
 Every webhook the payment gateway sends us.
